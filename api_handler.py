@@ -1,7 +1,7 @@
 import requests
 import pandas as pd
 def get_students():
-    response = request.get("https://jsonplaceholder.typicode.com/users")
+    response = requests.get("https://jsonplaceholder.typicode.com/users")
     print("status code:",response.status_code)
     data = response.json()
     print(data)
@@ -14,7 +14,7 @@ def post_students():
         "department": "CSE",
         "average": 85
     }
-    response = request.get("https://jsonplaceholder.typicode.com/users")
+    response = requests.get("https://jsonplaceholder.typicode.com/users")
     print("status code:",response.status_code)
     data = response.json()
     print(data)

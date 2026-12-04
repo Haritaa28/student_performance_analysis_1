@@ -1,19 +1,19 @@
 [
     {
-        "ID": "2",
-        "Name": "gh",
+        "ID": "1",
+        "Name": "fg",
         "Department": "cs",
-        "Year": 3,
+        "Year": 2,
         "Marks": [
-            45,
             67,
             87,
-            65,
-            76
+            98,
+            67,
+            56
         ],
-        "Total": 340,
-        "Average": 68.0,
-        "Grade": "C",
+        "Total": 375,
+        "Average": 75.0,
+        "Grade": "B",
         "Result": "Pass"
     }
 ]

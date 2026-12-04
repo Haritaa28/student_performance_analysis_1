@@ -4,6 +4,13 @@ from file_handler import *
 from numpy_analysis import analyze_marks
 from pandas_analysis import analyze_students
 from api_handler import *
+from NLP.preprocessing import preprocess
+from NLP.tokenization import tokenize_text
+from NLP.stopwords_handler import remove_stopwords
+from NLP.stemming import stem_words
+from NLP.lemmatization import lemmatize_words
+from NLP.bow import create_bow
+from NLP.tfidf import create_tfidf
 students = []
 subjects = ('Tamil','English','Maths','Computer','Science')
 No_student = int(input("Enter number of students"))
@@ -31,6 +38,7 @@ for i in range(No_student):
         computer_marks = int(input("computer marks:"))
         science_marks = int(input("science marks:"))
         marks = [tamil_marks,english_marks,maths_marks,computer_marks,science_marks]
+        feedback = input("Enter Student Feedback: ")
         for mark in marks:
             if mark < 0 or mark > 100:
                 raise ValueError("Marks must be between 0 and 100")
@@ -39,7 +47,8 @@ for i in range(No_student):
             student_name,
             department,
             year,
-            marks
+            marks,
+            feedback
             )
 students.append(student_obj)
 total_marks = sum(marks)
@@ -60,19 +69,7 @@ if min(marks) >= 35:
     result = "Pass"
 else :
     result = "Fail"
-    student_details = {
-        "student_id": student_id,
-        "name": student_name,
-        "department": department,
-        "year": year,
-        "marks": marks,
-        "total": total_marks,
-        "average": avg_marks,
-        "grade": Grade,
-        "Result": result
-        }
-
-            
+         
 print("STUDENT DETAILS")
 print("Student ID :", student_id)
 print("Student Name :", student_name)
@@ -106,3 +103,11 @@ print(load_from_json())
 analyze_marks(students)
 analyze_students(students)
 get_students()
+clean_text = preprocess(feedback)
+tokens = tokenize_text(clean_text)
+filtered_words = remove_stopwords(tokens)
+stemmed_words = stem_words(filtered_words)
+lemmatized_words = lemmatize_words(filtered_words)
+processed_text = " ".join(lemmatized_words)
+create_bow(processed_text)
+create_tfidf(processed_text)

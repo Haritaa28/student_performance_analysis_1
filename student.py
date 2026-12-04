@@ -1,11 +1,12 @@
 class Student:
 
-    def __init__(self, id, name, department, year, marks):
+    def __init__(self, id, name, department, year, marks,feedback):
         self.id = id
         self.name = name
         self.department = department
         self.year = year
         self.marks = marks
+        self.feedback = feedback
 
     def total_marks(self):
         return sum(self.marks)
