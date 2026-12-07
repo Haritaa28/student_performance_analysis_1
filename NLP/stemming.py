@@ -1,3 +1,4 @@
+from nltk.stem import PorterStemmer
 def stem_words(tokens):
     stemmer = PorterStemmer()
     stemmed_words = []

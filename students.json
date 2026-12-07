@@ -1,19 +1,36 @@
 [
     {
-        "ID": "1",
-        "Name": "fg",
+        "ID": "101",
+        "Name": "hari",
         "Department": "cs",
         "Year": 2,
         "Marks": [
+            90,
+            78,
             67,
-            87,
             98,
-            67,
             56
         ],
-        "Total": 375,
-        "Average": 75.0,
+        "Total": 389,
+        "Average": 77.8,
         "Grade": "B",
         "Result": "Pass"
+    },
+    {
+        "ID": "102",
+        "Name": "haritaa",
+        "Department": "cs",
+        "Year": 23,
+        "Marks": [
+            5,
+            67,
+            87,
+            56,
+            98
+        ],
+        "Total": 313,
+        "Average": 62.6,
+        "Grade": "C",
+        "Result": "Fail"
     }
 ]
